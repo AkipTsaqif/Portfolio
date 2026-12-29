@@ -385,6 +385,7 @@
         "medium": "Medium",
         "hard": "Hard"
       },
+      "sourceModel": "Written by AI",
       "sourceFallback": "Hand-checked standby question — the generator was unavailable today.",
       "yourAnswer": "Your answer",
       "answerPlaceholder": "Take your time. You cannot edit this once you submit.",
@@ -448,7 +449,8 @@
       "backToArchive": "All questions",
       "startRoom": "Start your own room",
       "dayTitle": "Question for {date}",
-      "answerTomorrow": "The answer appears here tomorrow (UTC)."
+      "answerTomorrow": "The answer appears here tomorrow (UTC).",
+      "sourceNote": "Most of these questions are written by AI."
     },
     "today": {
       "metaTitle": "Today's question",

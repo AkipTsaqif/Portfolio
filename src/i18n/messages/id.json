@@ -385,6 +385,7 @@
         "medium": "Sedang",
         "hard": "Sulit"
       },
+      "sourceModel": "Ditulis oleh AI",
       "sourceFallback": "Pertanyaan cadangan yang sudah diperiksa — generator tidak tersedia hari ini.",
       "yourAnswer": "Jawabanmu",
       "answerPlaceholder": "Tidak perlu buru-buru. Setelah dikirim, jawaban tidak bisa diedit.",
@@ -448,7 +449,8 @@
       "backToArchive": "Semua pertanyaan",
       "startRoom": "Buat ruang sendiri",
       "dayTitle": "Pertanyaan untuk {date}",
-      "answerTomorrow": "Jawabannya muncul di sini besok (UTC)."
+      "answerTomorrow": "Jawabannya muncul di sini besok (UTC).",
+      "sourceNote": "Sebagian besar pertanyaan ini ditulis oleh AI."
     },
     "today": {
       "metaTitle": "Pertanyaan hari ini",
