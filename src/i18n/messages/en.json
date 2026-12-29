@@ -403,7 +403,8 @@
       "reflective": "Open-ended",
       "backToArchive": "All questions",
       "startRoom": "Start your own room",
-      "dayTitle": "Question for {date}"
+      "dayTitle": "Question for {date}",
+      "answerTomorrow": "The answer appears here tomorrow (UTC)."
     },
     "today": {
       "metaTitle": "Today's question",

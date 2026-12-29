@@ -6,6 +6,7 @@ import { QuestionCard } from "@/features/lab/daily-questions/components/question
 import { readDailyQuestion } from "@/features/lab/daily-questions/questions";
 import {
   formatUtcDate,
+  isAnswerPublic,
   isDateString,
   resolveQuestionKind,
   utcToday,
@@ -31,17 +32,22 @@ export async function generateMetadata({
 }
 
 /**
- * One archived day: the question, and on knowledge days the answer.
+ * One archived day: the question, and on past knowledge days the answer.
  *
- * Read-only and never generates — an archive page must not be able to spend a
- * generation on a date nobody was live for.
+ * Today's answer stays hidden until the UTC day rolls over, so this page cannot
+ * be used to read it before answering in a room. Read-only and never generates —
+ * an archive page must not be able to spend a generation on a date nobody was
+ * live for.
  */
 export default async function PublicDayPage({
   params,
 }: PageProps<"/[locale]/lab/daily-questions/archive/[date]">) {
   const { locale, date } = await params;
   if (!isLocale(locale)) notFound();
-  if (!isDateString(date) || date > utcToday()) notFound();
+
+  const today = utcToday();
+  if (!isDateString(date) || date > today) notFound();
+  const answerPublic = isAnswerPublic(date, today);
 
   const dictionary = await getDictionary(locale);
   const t = dictionary.dailyQuestions;
@@ -64,6 +70,10 @@ export default async function PublicDayPage({
 
   if (!question) notFound();
 
+  const publicQuestion = answerPublic
+    ? question
+    : { ...question, answer: null };
+
   return (
     <div className="shell page-wrap dq-page dq-page-narrow">
       <Link
@@ -81,14 +91,16 @@ export default async function PublicDayPage({
       <QuestionCard
         copy={t}
         heading={formatUtcDate(date, locale)}
-        question={question}
+        question={publicQuestion}
       />
 
-      {question.answer ? (
+      {publicQuestion.answer ? (
         <aside className="dq-key">
           <p className="eyebrow">{t.room.answerKey}</p>
-          <p>{question.answer}</p>
+          <p>{publicQuestion.answer}</p>
         </aside>
+      ) : question.answer ? (
+        <p className="dq-note">{t.archive.answerTomorrow}</p>
       ) : null}
 
       <p className="dq-note">{t.archive.description}</p>

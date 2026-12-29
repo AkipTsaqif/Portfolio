@@ -24,6 +24,17 @@ export function utcToday(now: Date = new Date()): string {
   return utcDateString(now);
 }
 
+/**
+ * Whether the answer key for `date` may be shown publicly.
+ *
+ * Only past days are open: today's answer stays hidden until the UTC day rolls
+ * over. Both arguments are `YYYY-MM-DD` UTC date strings, so string order is
+ * date order.
+ */
+export function isAnswerPublic(date: string, today: string): boolean {
+  return date < today;
+}
+
 export function isDateString(value: unknown): value is string {
   if (typeof value !== "string" || !DATE_PATTERN.test(value)) return false;
 

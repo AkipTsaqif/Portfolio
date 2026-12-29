@@ -403,7 +403,8 @@
       "reflective": "Terbuka",
       "backToArchive": "Semua pertanyaan",
       "startRoom": "Buat ruang sendiri",
-      "dayTitle": "Pertanyaan untuk {date}"
+      "dayTitle": "Pertanyaan untuk {date}",
+      "answerTomorrow": "Jawabannya muncul di sini besok (UTC)."
     },
     "today": {
       "metaTitle": "Pertanyaan hari ini",
