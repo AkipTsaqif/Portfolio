@@ -11,11 +11,14 @@
     "fromTheDesk": "From the desk"
   },
   "navigation": {
+    "home": "Home",
     "projects": "Projects",
     "about": "About",
     "journal": "Journal",
     "lab": "Lab",
-    "contact": "Contact"
+    "contact": "Contact",
+    "ariaLabel": "Primary navigation",
+    "menuLabel": "Navigation menu"
   },
   "footer": {
     "kicker": "Have a project in mind?",
@@ -80,9 +83,10 @@
   },
   "home": {
     "status": "Available for selected projects",
-    "heroTitle": "I build useful things",
-    "heroAccent": "for the curious web.",
-    "heroDescription": "Web developer, design-minded problem solver, and occasional travel writer. I turn complex ideas into digital experiences that feel clear and human.",
+    "metaDescription": "Akip Tsaqif is a full-stack developer in Jakarta who works with Next.js, React, Go, and .NET.",
+    "heroTitle": "I build web apps",
+    "heroAccent": "from database to interface.",
+    "heroDescription": "I am Akip, a full-stack developer in Jakarta. I work with Next.js, React, Go, and .NET. In my own time I build apps about transit and travel.",
     "exploreWork": "Explore my work",
     "selectedEyebrow": "01 / Selected work",
     "selectedTitle": "What I have been building.",
@@ -102,20 +106,57 @@
   },
   "about": {
     "metaTitle": "About",
-    "metaDescription": "About the developer behind the work and the journal.",
+    "metaDescription": "Work history, skills, and background of Akip Tsaqif, full-stack developer in Jakarta.",
     "eyebrow": "About me",
-    "title": "A developer who cares about the space between function and feeling.",
-    "portrait": "Portrait placeholder",
-    "photo": "YOUR PHOTO",
-    "lead": "I build web experiences that are useful, inclusive, and enjoyable to spend time with.",
-    "paragraph1": "I enjoy working across design and engineering: shaping an idea, finding the simplest system behind it, and carrying the details all the way into production.",
-    "paragraph2": "When I'm not at my desk, I'm usually walking through a new city, looking for good food, or writing down the small moments I don't want to forget.",
-    "skillsTitle": "What I bring",
-    "skills": [
-      "Frontend engineering",
-      "Design systems",
-      "Product thinking",
-      "Accessible interfaces"
+    "title": "I build the whole thing, from the database to the button.",
+    "portrait": "Akip in a white helmet and a safety vest, standing between two commuter trains",
+    "lead": "I am a full-stack developer at PT Bintang Toedjoe in Jakarta.",
+    "paragraph1": "My work covers the full path of a feature: the database, the API, the interface, and the pipeline that ships it.",
+    "paragraph2": "Many of my own projects start with a trip: a bus I wait for, a beach I want to visit, or a ride I want to remember.",
+    "experienceTitle": "Experience",
+    "experience": [
+      {
+        "role": "Full-stack Developer",
+        "company": "PT Bintang Toedjoe",
+        "location": "Jakarta",
+        "period": "Oct 2023 – now",
+        "description": "I build full-stack applications with React, Next.js, .NET, and Go, tune SQL queries, and maintain GitLab CI/CD pipelines."
+      },
+      {
+        "role": "Full-stack Developer Intern",
+        "company": "PT Bintang Toedjoe",
+        "location": "Jakarta",
+        "period": "Feb 2022 – Sep 2023",
+        "description": null
+      }
+    ],
+    "educationTitle": "Education",
+    "education": {
+      "degree": "Bachelor of Computer Science, Bina Nusantara University",
+      "period": "2019 – 2023"
+    },
+    "skillsTitle": "What I work with",
+    "skillGroups": [
+      {
+        "label": "Frontend",
+        "items": ["React", "Next.js", "TypeScript"]
+      },
+      {
+        "label": "Backend",
+        "items": ["Go", ".NET", "Express"]
+      },
+      {
+        "label": "Data",
+        "items": ["PostgreSQL", "SQL Server"]
+      },
+      {
+        "label": "Mobile",
+        "items": ["Kotlin", "Jetpack Compose"]
+      },
+      {
+        "label": "Delivery",
+        "items": ["Git", "GitLab CI/CD"]
+      }
     ],
     "cta": "Let's work together",
     "aiDisclosure": "This site is built with AI assistance —",

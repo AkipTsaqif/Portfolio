@@ -11,11 +11,14 @@
     "fromTheDesk": "Dari meja kerja"
   },
   "navigation": {
+    "home": "Beranda",
     "projects": "Proyek",
     "about": "Tentang",
     "journal": "Jurnal",
     "lab": "Lab",
-    "contact": "Kontak"
+    "contact": "Kontak",
+    "ariaLabel": "Navigasi utama",
+    "menuLabel": "Menu navigasi"
   },
   "footer": {
     "kicker": "Punya proyek dalam pikiran?",
@@ -80,9 +83,10 @@
   },
   "home": {
     "status": "Tersedia untuk proyek pilihan",
-    "heroTitle": "Saya membuat hal-hal berguna",
-    "heroAccent": "untuk web yang penuh rasa ingin tahu.",
-    "heroDescription": "Web developer, pemecah masalah yang peduli desain, dan penulis cerita perjalanan sesekali. Saya mengubah ide rumit menjadi pengalaman digital yang jelas dan manusiawi.",
+    "metaDescription": "Akip Tsaqif adalah full-stack developer di Jakarta yang bekerja dengan Next.js, React, Go, dan .NET.",
+    "heroTitle": "Saya membuat aplikasi web",
+    "heroAccent": "dari database sampai antarmuka.",
+    "heroDescription": "Saya Akip, full-stack developer di Jakarta. Saya bekerja dengan Next.js, React, Go, dan .NET. Di waktu luang, saya membuat aplikasi seputar transportasi dan perjalanan.",
     "exploreWork": "Lihat karya saya",
     "selectedEyebrow": "01 / Karya pilihan",
     "selectedTitle": "Yang sedang saya bangun.",
@@ -102,20 +106,57 @@
   },
   "about": {
     "metaTitle": "Tentang",
-    "metaDescription": "Tentang developer di balik karya dan jurnal ini.",
+    "metaDescription": "Riwayat kerja, keahlian, dan latar belakang Akip Tsaqif, full-stack developer di Jakarta.",
     "eyebrow": "Tentang saya",
-    "title": "Developer yang peduli pada ruang di antara fungsi dan rasa.",
-    "portrait": "Placeholder foto profil",
-    "photo": "FOTO ANDA",
-    "lead": "Saya membuat pengalaman web yang berguna, inklusif, dan menyenangkan untuk dijelajahi.",
-    "paragraph1": "Saya senang bekerja di antara desain dan engineering: membentuk ide, menemukan sistem paling sederhana di baliknya, lalu membawa setiap detail hingga ke produksi.",
-    "paragraph2": "Saat tidak berada di depan meja kerja, biasanya saya berjalan di kota baru, mencari makanan enak, atau mencatat momen-momen kecil yang tidak ingin saya lupakan.",
-    "skillsTitle": "Yang saya bawa",
-    "skills": [
-      "Frontend engineering",
-      "Sistem desain",
-      "Pemikiran produk",
-      "Antarmuka aksesibel"
+    "title": "Saya membangun semuanya, dari database sampai tombolnya.",
+    "portrait": "Akip memakai helm putih dan rompi keselamatan, berdiri di antara dua kereta komuter",
+    "lead": "Saya full-stack developer di PT Bintang Toedjoe, Jakarta.",
+    "paragraph1": "Pekerjaan saya mencakup seluruh jalur sebuah fitur: database, API, antarmuka, sampai pipeline untuk merilisnya.",
+    "paragraph2": "Banyak proyek pribadi saya berawal dari perjalanan: bus yang saya tunggu, pantai yang ingin saya kunjungi, atau perjalanan motor yang ingin saya ingat.",
+    "experienceTitle": "Pengalaman",
+    "experience": [
+      {
+        "role": "Full-stack Developer",
+        "company": "PT Bintang Toedjoe",
+        "location": "Jakarta",
+        "period": "Okt 2023 – sekarang",
+        "description": "Saya membangun aplikasi full-stack dengan React, Next.js, .NET, dan Go, mengoptimalkan query SQL, dan mengelola pipeline GitLab CI/CD."
+      },
+      {
+        "role": "Full-stack Developer Intern",
+        "company": "PT Bintang Toedjoe",
+        "location": "Jakarta",
+        "period": "Feb 2022 – Sep 2023",
+        "description": null
+      }
+    ],
+    "educationTitle": "Pendidikan",
+    "education": {
+      "degree": "Sarjana Komputer, Universitas Bina Nusantara",
+      "period": "2019 – 2023"
+    },
+    "skillsTitle": "Yang saya pakai",
+    "skillGroups": [
+      {
+        "label": "Frontend",
+        "items": ["React", "Next.js", "TypeScript"]
+      },
+      {
+        "label": "Backend",
+        "items": ["Go", ".NET", "Express"]
+      },
+      {
+        "label": "Data",
+        "items": ["PostgreSQL", "SQL Server"]
+      },
+      {
+        "label": "Mobile",
+        "items": ["Kotlin", "Jetpack Compose"]
+      },
+      {
+        "label": "Rilis",
+        "items": ["Git", "GitLab CI/CD"]
+      }
     ],
     "cta": "Mari bekerja bersama",
     "aiDisclosure": "Situs ini dibangun dengan bantuan AI —",

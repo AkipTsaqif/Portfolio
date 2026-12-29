@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { siteConfig } from "@/data/site";
 import { isLocale, locales } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/client-context";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,12 +12,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "Web developer",
-    template: "%s — Akip Tsaqif",
+    default: `${siteConfig.name} — ${siteConfig.role}`,
+    template: `%s — ${siteConfig.name}`,
   },
-  description:
-    "A web developer building thoughtful digital products and documenting the places that inspire them.",
-  openGraph: { type: "website", siteName: "Akip Tsaqif" },
+  description: siteConfig.description,
+  openGraph: { type: "website", siteName: siteConfig.name },
 };
 
 export function generateStaticParams() {
