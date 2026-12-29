@@ -231,6 +231,28 @@ describe("joinRoomSchema", () => {
       joinRoomSchema.safeParse({ code: "ABC", displayName: "Akip" }).success,
     ).toBe(false);
   });
+
+  test("normalises dashed, spaced, and lower-case codes", () => {
+    for (const code of ["ABCD-EFGH-JKMN", "ABCD EFGH JKMN", "abcdefghjkmn"]) {
+      const result = joinRoomSchema.safeParse({ code, displayName: "Akip" });
+      expect(result.success).toBe(true);
+      expect(result.data?.code).toBe("ABCDEFGHJKMN");
+    }
+  });
+
+  test("rejects a code too short after normalising", () => {
+    expect(
+      joinRoomSchema.safeParse({ code: "----ABC-----", displayName: "Akip" })
+        .success,
+    ).toBe(false);
+  });
+
+  test("rejects a raw code over 64 characters", () => {
+    const code = `${"-".repeat(30)}ABCDEFGHJKMN${"-".repeat(30)}`;
+    expect(
+      joinRoomSchema.safeParse({ code, displayName: "Akip" }).success,
+    ).toBe(false);
+  });
 });
 
 describe("toggleReactionSchema", () => {

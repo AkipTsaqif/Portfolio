@@ -8,6 +8,7 @@ import {
   type QuestionKind,
 } from "./types";
 import { isDateString } from "./utc-day";
+import { normalizeRoomCode } from "./code";
 
 /**
  * Every trust boundary in this feature is a zod schema: the payload the model
@@ -109,7 +110,11 @@ export const createRoomSchema = z.object({
 });
 
 export const joinRoomSchema = z.object({
-  code: z.string().trim().min(8).max(24),
+  code: z
+    .string()
+    .max(64)
+    .transform(normalizeRoomCode)
+    .pipe(z.string().min(8).max(24)),
   displayName: z.string().trim().min(1).max(MAX_DISPLAY_NAME_LENGTH),
 });
 
