@@ -1,51 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/data/projects";
+import type { ResolvedProject } from "@/data/projects";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import type { Locale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/config";
 
 export function ProjectCard({
   project,
-  priority = false,
+  index,
   locale = "en",
 }: {
-  project: Project;
-  priority?: boolean;
+  project: ResolvedProject;
+  index: number;
   locale?: Locale;
 }) {
+  const href = localizedPath(locale, `/projects/${project.slug}`);
+  const number = String(index + 1).padStart(2, "0");
+
   return (
     <article className="project-card">
       <Link
-        href={localizedPath(locale, `/projects/${project.slug}`)}
+        href={href}
         className={`project-visual visual-${project.accent}`}
+        tabIndex={-1}
+        aria-hidden="true"
       >
-        <span className="visual-index">
-          0{priority ? "1" : (project.slug.length % 8) + 1}
-        </span>
-        <div className="visual-window" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <strong>{project.title}</strong>
-        </div>
-        <span className="sr-only">View {project.title} case study</span>
+        <span className="visual-index">{number}</span>
+        {project.image ? (
+          project.image.orientation === "portrait" ? (
+            <span className="visual-phone">
+              <Image
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                sizes="(max-width: 760px) 40vw, 280px"
+                className="visual-image"
+              />
+            </span>
+          ) : (
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              fill
+              sizes="(max-width: 760px) calc(155vw - 62px), (max-width: 1240px) calc(90vw - 95px), 1025px"
+              className="visual-image"
+            />
+          )
+        ) : (
+          <div className="visual-window" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <strong>{project.title}</strong>
+          </div>
+        )}
       </Link>
       <div className="project-card-copy">
         <div>
           <p className="project-meta">
-            {project.role} · {project.year}
+            {project.role} · {project.period}
           </p>
           <h3>
-            <Link href={localizedPath(locale, `/projects/${project.slug}`)}>
-              {project.title}
-            </Link>
+            <Link href={href}>{project.title}</Link>
           </h3>
           <p>{project.summary}</p>
         </div>
         <Link
           className="circle-link"
-          href={localizedPath(locale, `/projects/${project.slug}`)}
-          aria-label={`View ${project.title}`}
+          href={href}
+          tabIndex={-1}
+          aria-hidden="true"
         >
           <ArrowIcon />
         </Link>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/projects/project-card";
-import { projects } from "@/data/projects";
+import { projects, resolveProject } from "@/data/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 
@@ -32,8 +32,8 @@ export default async function ProjectsPage({
           <ProjectCard
             key={project.slug}
             locale={locale}
-            project={project}
-            priority={index === 0}
+            project={resolveProject(project, locale)}
+            index={index}
           />
         ))}
       </div>

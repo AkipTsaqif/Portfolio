@@ -4,7 +4,7 @@ import { SanityLatestPosts } from "@/components/sanity/sanity-blog-content";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/data/projects";
+import { projects, resolveProject } from "@/data/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSanityPosts } from "@/lib/sanity/fetch";
 import { isLocale, localizedPath } from "@/i18n/config";
@@ -57,8 +57,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <ProjectCard
                 key={project.slug}
                 locale={locale}
-                project={project}
-                priority={index === 0}
+                project={resolveProject(project, locale)}
+                index={index}
               />
             ))}
         </div>
