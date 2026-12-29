@@ -3,21 +3,37 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/data/site";
-import { isLocale, locales } from "@/i18n/config";
+import { defaultLocale, isLocale, locales } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/client-context";
 import { getDictionary } from "@/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
-  title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
-    template: `%s — ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  openGraph: { type: "website", siteName: siteConfig.name },
-};
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isLocale(locale) ? locale : defaultLocale;
+  const dictionary = await getDictionary(resolvedLocale);
+  const description =
+    resolvedLocale === "id"
+      ? dictionary.home.metaDescription
+      : siteConfig.description;
+
+  return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    ),
+    title: {
+      default: `${siteConfig.name} — ${siteConfig.role}`,
+      template: `%s — ${siteConfig.name}`,
+    },
+    description,
+    openGraph: {
+      type: "website",
+      locale: resolvedLocale === "id" ? "id_ID" : "en_US",
+      siteName: siteConfig.name,
+    },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

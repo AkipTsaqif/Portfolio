@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SanityBlogPost } from "@/components/sanity/sanity-blog-content";
@@ -18,22 +18,27 @@ export async function generateStaticParams() {
   return all.flat();
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/[locale]/blog/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug, locale } = await params;
   if (!isLocale(locale)) return {};
   const post = await getSanityPost(slug, locale);
   if (!post) return {};
   const socialImage = post.seo?.socialImage ?? post.coverImage;
+  const defaultImages = (await parent).openGraph?.images ?? [];
   return {
     title: post.seo?.metaTitle ?? post.title,
     description: post.seo?.metaDescription ?? post.excerpt,
-    alternates: post.seo?.canonicalUrl
-      ? { canonical: post.seo.canonicalUrl }
-      : undefined,
+    alternates: {
+      types: { "application/rss+xml": "/rss.xml" },
+      ...(post.seo?.canonicalUrl ? { canonical: post.seo.canonicalUrl } : {}),
+    },
     openGraph: {
       type: "article",
+      locale: locale === "id" ? "id_ID" : "en_US",
+      siteName: siteConfig.name,
       title: post.seo?.metaTitle ?? post.title,
       description: post.seo?.metaDescription ?? post.excerpt,
       publishedTime: post.publishedAt,
@@ -50,7 +55,7 @@ export async function generateMetadata({
               alt: socialImage.alt ?? "",
             },
           ]
-        : undefined,
+        : defaultImages,
     },
   };
 }
