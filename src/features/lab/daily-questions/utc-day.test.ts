@@ -5,6 +5,7 @@ import {
   dayIndex,
   formatUtcDate,
   fromDayIndex,
+  isAnswerPublic,
   isDateString,
   isMonthKey,
   isUtcWeekend,
@@ -38,6 +39,24 @@ describe("utcToday", () => {
   test("utcDateString is stable for any instant in the day", () => {
     expect(utcDateString(new Date("2026-09-11T00:00:00.000Z"))).toBe(FRIDAY);
     expect(utcDateString(new Date("2026-09-11T12:00:00.000Z"))).toBe(FRIDAY);
+  });
+});
+
+describe("isAnswerPublic", () => {
+  test("opens yesterday's answer", () => {
+    expect(isAnswerPublic("2026-09-10", FRIDAY)).toBe(true);
+  });
+
+  test("keeps today's answer hidden", () => {
+    expect(isAnswerPublic(FRIDAY, FRIDAY)).toBe(false);
+  });
+
+  test("keeps tomorrow's answer hidden", () => {
+    expect(isAnswerPublic(SATURDAY, FRIDAY)).toBe(false);
+  });
+
+  test("handles a year boundary", () => {
+    expect(isAnswerPublic("2026-12-31", "2027-01-01")).toBe(true);
   });
 });
 

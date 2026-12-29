@@ -18,6 +18,5 @@
 *.avif binary
 *.ico binary
 *.pdf binary
-*.lockb binary
 *.woff binary
 *.woff2 binary

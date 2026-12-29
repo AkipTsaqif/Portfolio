@@ -55,6 +55,7 @@ export default async function PublicArchivePage({
         <h1>{t.archive.title}</h1>
         <div className="dq-intro-copy">
           <p>{t.archive.description}</p>
+          <p className="dq-note">{t.archive.sourceNote}</p>
         </div>
       </header>
 

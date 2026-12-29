@@ -1,18 +1,34 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SanityLatestPosts } from "@/components/sanity/sanity-blog-content";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/data/projects";
+import { projects, resolveProject } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSanityPosts } from "@/lib/sanity/fetch";
 import { isLocale, localizedPath } from "@/i18n/config";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = (await getDictionary(locale)).home;
+  return {
+    title: { absolute: `${siteConfig.name} — ${siteConfig.role}` },
+    description: t.metaDescription,
+  };
+}
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dictionary = await getDictionary(locale);
   const t = dictionary.home;
+  const posts = (await getSanityPosts(locale)) ?? [];
   return (
     <>
       <section className="hero shell">
@@ -55,8 +71,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <ProjectCard
                 key={project.slug}
                 locale={locale}
-                project={project}
-                priority={index === 0}
+                project={resolveProject(project, locale)}
+                index={index}
               />
             ))}
         </div>
@@ -91,21 +107,23 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="section shell" aria-labelledby="journal-heading">
-        <SectionHeading
-          eyebrow={t.journalEyebrow}
-          title={t.journalTitle}
-          description={t.journalDescription}
-        />
-        <div className="post-grid">
-          <SanityLatestPosts locale={locale} />
-        </div>
-        <div className="section-action">
-          <Link className="text-link" href={localizedPath(locale, "/blog")}>
-            {t.visitJournal} <ArrowIcon />
-          </Link>
-        </div>
-      </section>
+      {posts.length > 0 ? (
+        <section className="section shell" aria-labelledby="journal-heading">
+          <SectionHeading
+            eyebrow={t.journalEyebrow}
+            title={t.journalTitle}
+            description={t.journalDescription}
+          />
+          <div className="post-grid">
+            <SanityLatestPosts locale={locale} posts={posts} />
+          </div>
+          <div className="section-action">
+            <Link className="text-link" href={localizedPath(locale, "/blog")}>
+              {t.visitJournal} <ArrowIcon />
+            </Link>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

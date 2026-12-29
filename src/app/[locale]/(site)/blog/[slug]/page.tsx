@@ -1,45 +1,53 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SanityBlogPost } from "@/components/sanity/sanity-blog-content";
-import { getPost as getFallbackPost, posts } from "@/data/posts";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedPath, locales, type Locale } from "@/i18n/config";
-import { getSanityPost, getSanitySlugs } from "@/lib/sanity/fetch";
+import {
+  getPostTranslation,
+  getSanityPost,
+  getSanitySlugs,
+} from "@/lib/sanity/fetch";
+import { postRedirectPath } from "@/lib/blog/post-redirect";
 import { urlForImage } from "@/lib/sanity/image";
 import { siteConfig } from "@/data/site";
 
 export async function generateStaticParams() {
   const all = await Promise.all(
     locales.map(async (locale: Locale) => {
-      const slugs = (await getSanitySlugs(locale)) ?? posts.map((p) => p.slug);
+      const slugs = (await getSanitySlugs(locale)) ?? [];
       return slugs.map((slug) => ({ locale, slug }));
     }),
   );
   return all.flat();
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/[locale]/blog/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug, locale } = await params;
   if (!isLocale(locale)) return {};
-  const sanityPost = await getSanityPost(slug, locale);
-  const post = sanityPost ?? getFallbackPost(slug);
+  const post = await getSanityPost(slug, locale);
   if (!post) return {};
-  const socialImage = sanityPost?.seo?.socialImage ?? sanityPost?.coverImage;
+  const socialImage = post.seo?.socialImage ?? post.coverImage;
+  const defaultImages = (await parent).openGraph?.images ?? [];
   return {
-    title: sanityPost?.seo?.metaTitle ?? post.title,
-    description: sanityPost?.seo?.metaDescription ?? post.excerpt,
-    alternates: sanityPost?.seo?.canonicalUrl
-      ? { canonical: sanityPost.seo.canonicalUrl }
-      : undefined,
+    title: post.seo?.metaTitle ?? post.title,
+    description: post.seo?.metaDescription ?? post.excerpt,
+    alternates: {
+      types: { "application/rss+xml": "/rss.xml" },
+      ...(post.seo?.canonicalUrl ? { canonical: post.seo.canonicalUrl } : {}),
+    },
     openGraph: {
       type: "article",
-      title: sanityPost?.seo?.metaTitle ?? post.title,
-      description: sanityPost?.seo?.metaDescription ?? post.excerpt,
+      locale: locale === "id" ? "id_ID" : "en_US",
+      siteName: siteConfig.name,
+      title: post.seo?.metaTitle ?? post.title,
+      description: post.seo?.metaDescription ?? post.excerpt,
       publishedTime: post.publishedAt,
-      modifiedTime: sanityPost?.updatedAt,
+      modifiedTime: post.updatedAt,
       images: socialImage
         ? [
             {
@@ -52,7 +60,7 @@ export async function generateMetadata({
               alt: socialImage.alt ?? "",
             },
           ]
-        : undefined,
+        : defaultImages,
     },
   };
 }
@@ -62,8 +70,13 @@ export default async function BlogPostPage({
 }: PageProps<"/[locale]/blog/[slug]">) {
   const { slug, locale } = await params;
   if (!isLocale(locale)) notFound();
-  const post = (await getSanityPost(slug, locale)) ?? getFallbackPost(slug);
-  if (!post) notFound();
+  const post = await getSanityPost(slug, locale);
+  if (!post) {
+    const translation = await getPostTranslation(slug, locale);
+    const redirectPath = postRedirectPath(locale, slug, translation);
+    if (redirectPath) redirect(redirectPath);
+    notFound();
+  }
   const dictionary = await getDictionary(locale);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const jsonLd = {
@@ -74,10 +87,7 @@ export default async function BlogPostPage({
     datePublished: post.publishedAt,
     author: {
       "@type": "Person",
-      name:
-        "author" in post && post.author?.name
-          ? post.author.name
-          : siteConfig.name,
+      name: post.author?.name ?? siteConfig.name,
     },
     mainEntityOfPage: `${baseUrl}${localizedPath(locale, `/blog/${slug}`)}`,
   };

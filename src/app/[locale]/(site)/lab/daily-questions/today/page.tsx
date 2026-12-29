@@ -66,7 +66,10 @@ export default async function TodayPage({
     ? await resolveDailyQuestion(kind, today).catch(() => null)
     : null;
 
-  const view = toDailyQuestion(question, locale);
+  // Today's answer is secret until a member answers, so it is dropped here rather than
+  // trusted not to be rendered.
+  const resolved = toDailyQuestion(question, locale);
+  const view = resolved ? { ...resolved, answer: null } : null;
 
   // Built while this response is already on its way out, so the next UTC day opens
   // without anyone waiting on generation.

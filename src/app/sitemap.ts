@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/posts";
 import { projects } from "@/data/projects";
 import { labTools } from "@/data/tools";
 import { locales, localizedPath } from "@/i18n/config";
@@ -19,13 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ai-usage",
   ];
 
-  // Per-locale Sanity blog slugs (falls back to static posts when Sanity is not
-  // configured). Slugs differ per language under document-level i18n, so we
-  // fetch each locale's slugs separately.
+  // Per-locale Sanity blog slugs. Slugs differ per language under document-level
+  // i18n, so we fetch each locale's slugs separately.
   const slugsByLocale = await Promise.all(
     locales.map(async (locale) => ({
       locale,
-      slugs: (await getSanitySlugs(locale)) ?? posts.map((p) => p.slug),
+      slugs: (await getSanitySlugs(locale)) ?? [],
     })),
   );
 

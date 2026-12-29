@@ -24,6 +24,9 @@ export function QuestionCard({
           <span className="dq-chip dq-chip-kind">
             {question.kind === "knowledge" ? t.kindKnowledge : t.kindReflective}
           </span>
+          {question.source === "omniroute" ? (
+            <span className="dq-chip">{t.sourceModel}</span>
+          ) : null}
           {question.category ? (
             <span className="dq-chip">{question.category}</span>
           ) : null}

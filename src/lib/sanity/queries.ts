@@ -54,3 +54,18 @@ export const postQuery = defineQuery(`
     seo
   }
 `);
+
+/**
+ * Resolve a slug requested under the wrong locale to its published translation.
+ *
+ * Returns null when no published post in another language has `$slug`. Otherwise
+ * returns an object whose `translatedSlug` is the published translation's slug
+ * for `$locale`, or null when that translation is unpublished or missing.
+ */
+export const postTranslationQuery = defineQuery(`
+  *[_type == "post" && slug.current == $slug && language != $locale && publishedAt <= now()][0]{
+    "translatedSlug": *[_type == "translation.metadata" && references(^._id)][0].translations[
+      language == $locale && defined(value->slug.current) && value->language == $locale && value->publishedAt <= now()
+    ][0].value->slug.current
+  }
+`);

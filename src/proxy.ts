@@ -28,6 +28,8 @@ export const config = {
     // worker's scope is set by its own path, so serving it from `/en/sw.js` would confine it to
     // `/en/` and it could not control the app. `manifest.webmanifest` is read by the browser
     // before any navigation, and a redirect there is not something it follows.
-    "/((?!api|studio|_next/static|_next/image|sw.js|manifest.webmanifest|favicon.ico|sitemap.xml|robots.txt|rss.xml|pdf.worker.min.mjs).*)",
+    // Image and static assets must never be locale-prefixed: next/image fetches the file in
+    // `public/` directly, and a redirect to `/en/…` makes the optimiser reject it as invalid.
+    "/((?!api|studio|_next/static|_next/image|sw.js|manifest.webmanifest|favicon.ico|sitemap.xml|robots.txt|rss.xml|pdf.worker.min.mjs|.*\\.webp$|.*\\.png$|.*\\.jpg$|.*\\.jpeg$|.*\\.avif$|.*\\.gif$|.*\\.svg$|.*\\.ico$).*)",
   ],
 };

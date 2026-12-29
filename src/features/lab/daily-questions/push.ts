@@ -3,6 +3,8 @@ import webpush from "web-push";
 import { db, firstRow, rows } from "@/lib/db/client";
 import type { PushSubscriptionRow, QuestionKind } from "@/lib/db/types";
 import { getVapid } from "./env";
+import { isAllowedPushEndpoint } from "./push-endpoint";
+import { MAX_PUSH_SUBSCRIPTIONS_PER_MEMBER } from "./types";
 import { utcToday } from "./utc-day";
 
 /**
@@ -80,6 +82,25 @@ export async function saveSubscription(options: {
                   updated_by = excluded.member_id,
                   deleted_at = null
   `;
+
+  // Keep only the most recent subscriptions for this member, always keeping the
+  // endpoint just saved. Older browsers are soft-deleted so they can re-subscribe.
+  await db()`
+    update push_subscriptions
+       set deleted_at = now(), deleted_by = ${memberId}
+     where member_id = ${memberId}
+       and deleted_at is null
+       and endpoint <> ${endpoint}
+       and id not in (
+         select id from push_subscriptions
+          where member_id = ${memberId}
+            and deleted_at is null
+          order by (endpoint = ${endpoint}) desc,
+                   updated_at desc,
+                   id desc
+          limit ${MAX_PUSH_SUBSCRIPTIONS_PER_MEMBER}
+       )
+  `;
 }
 
 export async function removeSubscription(options: {
@@ -142,6 +163,13 @@ async function deliver(
 
   await Promise.all(
     subscriptions.map(async (subscription) => {
+      // Old rows can predate the endpoint allow list. Never send to them, and
+      // leave the row alone so the browser can still remove it.
+      if (!isAllowedPushEndpoint(subscription.endpoint)) {
+        failed += 1;
+        return;
+      }
+
       try {
         await webpush.sendNotification(
           {
@@ -149,6 +177,7 @@ async function deliver(
             keys: { p256dh: subscription.p256dh, auth: subscription.auth },
           },
           body,
+          { timeout: 5000 },
         );
         sent += 1;
       } catch (error) {

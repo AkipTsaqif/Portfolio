@@ -58,6 +58,10 @@ export type SanityPost = SanityPostPreview & {
   };
 };
 
+export type SanityPostTranslation = {
+  translatedSlug: string | null;
+};
+
 /**
  * A place from the travel journal.
  *

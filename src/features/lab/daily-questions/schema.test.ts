@@ -3,6 +3,7 @@ import {
   createRoomSchema,
   generatedQuestionSchemaFor,
   joinRoomSchema,
+  pushSubscriptionSchema,
   submitAnswerSchema,
   toggleReactionSchema,
 } from "./schema";
@@ -178,6 +179,31 @@ describe("submitAnswerSchema", () => {
   });
 });
 
+describe("pushSubscriptionSchema", () => {
+  const keys = {
+    p256dh: "BEl6mQbFakeP256dhKeyForTests1234567890",
+    auth: "fake-auth-token-123",
+  };
+
+  test("accepts a subscription on an official push service", () => {
+    const result = pushSubscriptionSchema.safeParse({
+      endpoint: "https://fcm.googleapis.com/fcm/send/fake-token-123",
+      ...keys,
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  test("rejects a subscription pointing at an arbitrary host", () => {
+    const result = pushSubscriptionSchema.safeParse({
+      endpoint: "https://169.254.169.254/latest/meta-data",
+      ...keys,
+    });
+
+    expect(result.success).toBe(false);
+  });
+});
+
 describe("createRoomSchema", () => {
   test("defaults to the weekly rhythm", () => {
     expect(createRoomSchema.parse({}).questionMode).toBe("mixed");
@@ -229,6 +255,28 @@ describe("joinRoomSchema", () => {
   test("rejects a too-short code", () => {
     expect(
       joinRoomSchema.safeParse({ code: "ABC", displayName: "Akip" }).success,
+    ).toBe(false);
+  });
+
+  test("normalises dashed, spaced, and lower-case codes", () => {
+    for (const code of ["ABCD-EFGH-JKMN", "ABCD EFGH JKMN", "abcdefghjkmn"]) {
+      const result = joinRoomSchema.safeParse({ code, displayName: "Akip" });
+      expect(result.success).toBe(true);
+      expect(result.data?.code).toBe("ABCDEFGHJKMN");
+    }
+  });
+
+  test("rejects a code too short after normalising", () => {
+    expect(
+      joinRoomSchema.safeParse({ code: "----ABC-----", displayName: "Akip" })
+        .success,
+    ).toBe(false);
+  });
+
+  test("rejects a raw code over 64 characters", () => {
+    const code = `${"-".repeat(30)}ABCDEFGHJKMN${"-".repeat(30)}`;
+    expect(
+      joinRoomSchema.safeParse({ code, displayName: "Akip" }).success,
     ).toBe(false);
   });
 });
