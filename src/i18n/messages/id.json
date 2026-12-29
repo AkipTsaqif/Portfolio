@@ -148,9 +148,7 @@
     "eyebrow": "Jurnal",
     "title": "Cerita dari perjalanan dan catatan dari meja kerja.",
     "description": "Catatan perjalanan, pelajaran dari membangun untuk web, dan sesekali jalan memutar yang berguna.",
-    "empty": "Belum ada cerita yang dipublikasikan. Tambahkan post pertama di Sanity Studio.",
-    "placeholderLead": "Ini adalah konten editorial sementara selama Sanity sedang disiapkan.",
-    "placeholderBody": "Publikasikan cerita ini dari Studio untuk mengganti konten sementara dengan tulisan, foto, galeri, dan video Anda sendiri."
+    "empty": "Cerita pertama sedang disiapkan."
   },
   "lab": {
     "metaTitle": "Lab",
@@ -486,7 +484,7 @@
     "title": "Tempat yang pernah saya datangi.",
     "description": "Setiap tempat yang punya tulisan di baliknya, digambarkan di peta. Jurnalnya ditulis tempat demi tempat, jadi ini lebih mirip indeks daripada papan skor.",
     "mapLabel": "Peta tempat-tempat yang ditulis di jurnal",
-    "empty": "Belum ada destinasi yang punya koordinat. Tambahkan koordinat pada destinasi di Studio dan tempatnya akan muncul di sini."
+    "empty": "Belum ada tempat di peta."
   },
   "parityTool": {
     "metaTitle": "Pemeriksa Kesetaraan i18n",

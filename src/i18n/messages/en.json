@@ -148,9 +148,7 @@
     "eyebrow": "The journal",
     "title": "Stories from the road and notes from the desk.",
     "description": "Travel diaries, lessons from building for the web, and the occasional useful detour.",
-    "empty": "No published stories yet. Add your first post in Sanity Studio.",
-    "placeholderLead": "This is placeholder editorial content while Sanity is being connected.",
-    "placeholderBody": "Publish this story from the Studio to replace the temporary content with your own writing, photographs, galleries, and videos."
+    "empty": "The first story is on its way."
   },
   "lab": {
     "metaTitle": "Lab",
@@ -486,7 +484,7 @@
     "title": "Where I have been.",
     "description": "Every place that has a post behind it, plotted. The journal is written place by place, so this is less a scoreboard than an index.",
     "mapLabel": "Map of the places written about in the journal",
-    "empty": "No destinations have coordinates yet. Add them to a destination in the Studio and they will appear here."
+    "empty": "No places on the map yet."
   },
   "parityTool": {
     "metaTitle": "i18n Parity Checker",

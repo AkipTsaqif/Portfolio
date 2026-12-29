@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SanityBlogPost } from "@/components/sanity/sanity-blog-content";
-import { getPost as getFallbackPost, posts } from "@/data/posts";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedPath, locales, type Locale } from "@/i18n/config";
 import { getSanityPost, getSanitySlugs } from "@/lib/sanity/fetch";
@@ -12,7 +11,7 @@ import { siteConfig } from "@/data/site";
 export async function generateStaticParams() {
   const all = await Promise.all(
     locales.map(async (locale: Locale) => {
-      const slugs = (await getSanitySlugs(locale)) ?? posts.map((p) => p.slug);
+      const slugs = (await getSanitySlugs(locale)) ?? [];
       return slugs.map((slug) => ({ locale, slug }));
     }),
   );
@@ -24,22 +23,21 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/blog/[slug]">): Promise<Metadata> {
   const { slug, locale } = await params;
   if (!isLocale(locale)) return {};
-  const sanityPost = await getSanityPost(slug, locale);
-  const post = sanityPost ?? getFallbackPost(slug);
+  const post = await getSanityPost(slug, locale);
   if (!post) return {};
-  const socialImage = sanityPost?.seo?.socialImage ?? sanityPost?.coverImage;
+  const socialImage = post.seo?.socialImage ?? post.coverImage;
   return {
-    title: sanityPost?.seo?.metaTitle ?? post.title,
-    description: sanityPost?.seo?.metaDescription ?? post.excerpt,
-    alternates: sanityPost?.seo?.canonicalUrl
-      ? { canonical: sanityPost.seo.canonicalUrl }
+    title: post.seo?.metaTitle ?? post.title,
+    description: post.seo?.metaDescription ?? post.excerpt,
+    alternates: post.seo?.canonicalUrl
+      ? { canonical: post.seo.canonicalUrl }
       : undefined,
     openGraph: {
       type: "article",
-      title: sanityPost?.seo?.metaTitle ?? post.title,
-      description: sanityPost?.seo?.metaDescription ?? post.excerpt,
+      title: post.seo?.metaTitle ?? post.title,
+      description: post.seo?.metaDescription ?? post.excerpt,
       publishedTime: post.publishedAt,
-      modifiedTime: sanityPost?.updatedAt,
+      modifiedTime: post.updatedAt,
       images: socialImage
         ? [
             {
@@ -62,7 +60,7 @@ export default async function BlogPostPage({
 }: PageProps<"/[locale]/blog/[slug]">) {
   const { slug, locale } = await params;
   if (!isLocale(locale)) notFound();
-  const post = (await getSanityPost(slug, locale)) ?? getFallbackPost(slug);
+  const post = await getSanityPost(slug, locale);
   if (!post) notFound();
   const dictionary = await getDictionary(locale);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -74,10 +72,7 @@ export default async function BlogPostPage({
     datePublished: post.publishedAt,
     author: {
       "@type": "Person",
-      name:
-        "author" in post && post.author?.name
-          ? post.author.name
-          : siteConfig.name,
+      name: post.author?.name ?? siteConfig.name,
     },
     mainEntityOfPage: `${baseUrl}${localizedPath(locale, `/blog/${slug}`)}`,
   };
