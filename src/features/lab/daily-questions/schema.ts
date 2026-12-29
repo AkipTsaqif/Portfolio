@@ -9,6 +9,7 @@ import {
 } from "./types";
 import { isDateString } from "./utc-day";
 import { normalizeRoomCode } from "./code";
+import { isAllowedPushEndpoint } from "./push-endpoint";
 
 /**
  * Every trust boundary in this feature is a zod schema: the payload the model
@@ -146,26 +147,14 @@ export const flagQuestionSchema = z.object({
 });
 
 /**
- * A push subscription as the browser reports it. The endpoint is a URL on the browser
- * vendor's push service, so it is validated as one rather than trusted as an opaque blob —
- * it is the one field here that gets a request sent to it.
+ * A push subscription as the browser reports it. The endpoint is the one field
+ * here that gets a request sent to it, so it must be an https URL on an official
+ * browser push service — see `push-endpoint.ts` for the allow list.
  */
 export const pushSubscriptionSchema = z.object({
-  endpoint: z
-    .string()
-    .trim()
-    .max(1000)
-    .refine(
-      (value) => {
-        try {
-          new URL(value);
-          return true;
-        } catch {
-          return false;
-        }
-      },
-      { message: "Expected a push endpoint URL." },
-    ),
+  endpoint: z.string().trim().max(1000).refine(isAllowedPushEndpoint, {
+    message: "Expected a push endpoint URL on an official push service.",
+  }),
   p256dh: z.string().trim().min(20).max(200),
   auth: z.string().trim().min(8).max(100),
   userAgent: z.string().trim().max(200).optional(),

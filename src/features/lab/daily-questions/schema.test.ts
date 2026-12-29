@@ -3,6 +3,7 @@ import {
   createRoomSchema,
   generatedQuestionSchemaFor,
   joinRoomSchema,
+  pushSubscriptionSchema,
   submitAnswerSchema,
   toggleReactionSchema,
 } from "./schema";
@@ -175,6 +176,31 @@ describe("submitAnswerSchema", () => {
         body: "hello",
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("pushSubscriptionSchema", () => {
+  const keys = {
+    p256dh: "BEl6mQbFakeP256dhKeyForTests1234567890",
+    auth: "fake-auth-token-123",
+  };
+
+  test("accepts a subscription on an official push service", () => {
+    const result = pushSubscriptionSchema.safeParse({
+      endpoint: "https://fcm.googleapis.com/fcm/send/fake-token-123",
+      ...keys,
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  test("rejects a subscription pointing at an arbitrary host", () => {
+    const result = pushSubscriptionSchema.safeParse({
+      endpoint: "https://169.254.169.254/latest/meta-data",
+      ...keys,
+    });
+
+    expect(result.success).toBe(false);
   });
 });
 

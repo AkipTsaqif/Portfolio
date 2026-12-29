@@ -17,6 +17,8 @@ export const MAX_ANSWER_LENGTH = 2000;
 export const MAX_DISPLAY_NAME_LENGTH = 32;
 export const MAX_ROOM_NAME_LENGTH = 60;
 
+export const MAX_PUSH_SUBSCRIPTIONS_PER_MEMBER = 5;
+
 /** A question as the model is asked to produce it: bilingual, in one call. */
 export type GeneratedQuestion = {
   prompt: { en: string; id: string };
