@@ -1,10 +1,15 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SanityBlogPost } from "@/components/sanity/sanity-blog-content";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedPath, locales, type Locale } from "@/i18n/config";
-import { getSanityPost, getSanitySlugs } from "@/lib/sanity/fetch";
+import {
+  getPostTranslation,
+  getSanityPost,
+  getSanitySlugs,
+} from "@/lib/sanity/fetch";
+import { postRedirectPath } from "@/lib/blog/post-redirect";
 import { urlForImage } from "@/lib/sanity/image";
 import { siteConfig } from "@/data/site";
 
@@ -66,7 +71,12 @@ export default async function BlogPostPage({
   const { slug, locale } = await params;
   if (!isLocale(locale)) notFound();
   const post = await getSanityPost(slug, locale);
-  if (!post) notFound();
+  if (!post) {
+    const translation = await getPostTranslation(slug, locale);
+    const redirectPath = postRedirectPath(locale, slug, translation);
+    if (redirectPath) redirect(redirectPath);
+    notFound();
+  }
   const dictionary = await getDictionary(locale);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const jsonLd = {

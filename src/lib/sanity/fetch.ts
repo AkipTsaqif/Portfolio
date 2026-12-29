@@ -4,9 +4,15 @@ import {
   postQuery,
   postsQuery,
   postSlugsQuery,
+  postTranslationQuery,
 } from "./queries";
 import type { Locale } from "@/i18n/config";
-import type { SanityDestination, SanityPost, SanityPostPreview } from "./types";
+import type {
+  SanityDestination,
+  SanityPost,
+  SanityPostPreview,
+  SanityPostTranslation,
+} from "./types";
 
 export async function getSanityPosts(
   locale: Locale,
@@ -28,6 +34,18 @@ export async function getSanityPost(
     postQuery,
     { slug, locale },
     { next: { revalidate: 3600, tags: ["posts", `post:${slug}`] } },
+  );
+}
+
+export async function getPostTranslation(
+  slug: string,
+  locale: Locale,
+): Promise<SanityPostTranslation | null> {
+  if (!sanityClient) return null;
+  return sanityClient.fetch<SanityPostTranslation | null>(
+    postTranslationQuery,
+    { slug, locale },
+    { next: { revalidate: 3600, tags: ["posts"] } },
   );
 }
 
